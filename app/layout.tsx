@@ -47,6 +47,14 @@ const structuredData = {
       image: socialImage,
       description: defaultDescription,
       provider: { "@id": `${siteUrl}/#organization` },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "4A, Gopal Ghosh Lane, beside 25 Pally Park, near St. Thomas School, Kidderpore",
+        addressLocality: "Kolkata",
+        addressRegion: "West Bengal",
+        postalCode: "700023",
+        addressCountry: "IN",
+      },
       areaServed: [
         { "@type": "City", name: "Kolkata" },
         { "@type": "Country", name: "India" },

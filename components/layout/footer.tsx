@@ -1,5 +1,6 @@
 import { navigation } from "@/data/navigation";
 import {
+  contactAddress,
   contactInstagramUrl,
   contactLinkedInUrl,
   contactPhone,
@@ -66,7 +67,7 @@ export function Footer() {
               <span>WhatsApp {contactPhoneDisplay}</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <p>Kolkata, India<br />Working with teams worldwide</p>
+            <p>{contactAddress}<br />Working with teams worldwide</p>
             <Link href="/contact" className="studio-footer-cta">Tell us what you&apos;re building <span aria-hidden="true">↗</span></Link>
             {newsletterUrl && <a href={newsletterUrl} target="_blank" rel="noopener noreferrer">Subscribe to studio notes <span aria-hidden="true">↗</span></a>}
           </div>
