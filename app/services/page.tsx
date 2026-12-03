@@ -3,18 +3,29 @@ import Link from "next/link";
 import { getServices } from "@/lib/sanity-content";
 import { ServiceCard } from "@/components/services/service-card";
 import { Reveal } from "@/components/brand/reveal";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: "Explore custom web development, Android apps, quality engineering and workflow automation by PSDigiLabs.",
-  alternates: { canonical: "/services" },
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Web Development, Android, QA & Automation Services",
+  description:
+    "Explore custom Next.js website development, native Kotlin Android apps, automated software testing, and business workflow automation services by PSDigiLabs in India.",
+  path: "/services",
+});
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Services", path: "/services" },
+]);
 
 export default async function ServicesPage() {
   const services = await getServices();
 
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="studio-interior-hero">
         <div className="studio-container">
           <p className="studio-eyebrow">Services</p>

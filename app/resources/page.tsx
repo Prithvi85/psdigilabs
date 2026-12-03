@@ -2,18 +2,29 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getResources } from "@/lib/sanity-content";
 import { Reveal } from "@/components/brand/reveal";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Resources",
-  description: "Practical notes on web platforms, software testing, Android app planning and dependable product delivery.",
-  alternates: { canonical: "/resources" },
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Resources — Web Strategy, QA & Pricing Guides",
+  description:
+    "Practical guides on Next.js vs WordPress, automated software testing ROI, Android app development costs in India, and 2026 web development pricing benchmarks.",
+  path: "/resources",
+});
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Resources", path: "/resources" },
+]);
 
 export default async function ResourcesPage() {
   const resources = await getResources();
 
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="studio-interior-hero">
         <div className="studio-container studio-interior-hero-grid"><div><p className="studio-eyebrow">Resources</p><h1 className="studio-display">Useful answers.<br /><span>No theatre.</span></h1></div><p>Short, practical guides for making better decisions about building, testing and maintaining digital products.</p></div>
       </section>

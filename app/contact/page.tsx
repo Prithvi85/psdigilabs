@@ -1,15 +1,20 @@
 import { ContactForm } from "@/components/contact/contact-form";
 import { Icon } from "@/components/ui/icon";
 import { projectTypeOptions, serviceOptions, timelineOptions } from "@/data/leads";
-import { createPageMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 import { contactPhone, contactPhoneDisplay, contactWhatsAppUrl } from "@/lib/site-contact";
 
 export const metadata = createPageMetadata({
-  title: "Start a Project Conversation",
+  title: "Contact PSDigiLabs — Request a Scoped Project Quote",
   description:
-    "Share your goals, users, key functionality, and timeline to begin a technical project discussion with PSDigiLabs.",
+    "Share your goals, users, key functionality, and timeline to request a scoped estimate for Next.js website development, Android apps, QA testing, or workflow automation.",
   path: "/contact",
 });
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Contact", path: "/contact" },
+]);
 
 const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL;
 
@@ -40,6 +45,10 @@ export default async function ContactPage({
 
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="studio-interior-hero">
         <div className="studio-container studio-interior-hero-grid">
           <div><p className="studio-eyebrow">Contact</p><h1 className="studio-display">A useful first step<br /><span>is a clear conversation.</span></h1></div>

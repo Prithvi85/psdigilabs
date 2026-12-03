@@ -1,13 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { createPageMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createFaqSchema, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "Website, App & UI/UX Design Pricing",
+  title: "Website, App & UI/UX Design Pricing in India",
   description:
-    "See starting price ranges for landing pages, websites, apps and standalone Figma UI/UX sprints from PSDigiLabs.",
+    "See transparent starting price ranges for landing pages, custom websites, Android apps, and standalone Figma UI/UX sprints from PSDigiLabs in India.",
   path: "/pricing",
 });
+
+const pricingFaqs = [
+  [
+    "Why does the price vary within each range?",
+    "Page or screen count, content readiness, functionality, integrations, and delivery requirements change the amount of work. We confirm these in a written scope so the estimate reflects your project.",
+  ],
+  [
+    "Can you match a cheaper quote?",
+    "We do not reduce a quote by removing the work needed to meet the agreed requirements. If the estimate is outside your budget, we can define a smaller first milestone and make clear what is deferred.",
+  ],
+  [
+    "Do I pay after the project is delivered?",
+    "No. Payment is milestone-based: deposit, Figma sign-off, build milestones, then handoff after the final milestone payment. The amounts and due points are agreed before work starts.",
+  ],
+] as const;
+
+const pricingSchema = [
+  createBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Pricing", path: "/pricing" },
+  ]),
+  createFaqSchema(pricingFaqs),
+];
 
 const packages = [
   {
@@ -74,6 +97,10 @@ const milestones = [
 export default function PricingPage() {
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(pricingSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="studio-interior-hero">
         <div className="studio-container studio-interior-hero-grid">
           <div>

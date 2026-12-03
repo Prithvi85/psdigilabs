@@ -1,13 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { createPageMetadata } from "@/lib/seo";
+import { createBreadcrumbSchema, createFaqSchema, createPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = createPageMetadata({
-  title: "UI/UX Design Sprint & Digital Brand Kit",
+  title: "Figma UI/UX Design Sprint & Digital Brand Kit",
   description:
-    "Approve your Figma design before development. PSDigiLabs offers a standalone UI/UX sprint, digital brand add-on, and optional development.",
+    "Approve your Figma UI/UX design before development starts. PSDigiLabs offers a standalone Figma sprint, digital brand kit add-on, and optional frontend development in India.",
   path: "/design",
 });
+
+const designFaqs = [
+  [
+    "Why not a cheaper template?",
+    "A template gives you a starting layout. This sprint is scoped around your product, users, and key journeys, with a Figma review and sign-off before development.",
+  ],
+  [
+    "Can you just do a logo?",
+    "Yes. A logo-focused scope can be discussed on its own or as a digital brand add-on. It does not include print production or vendor coordination.",
+  ],
+  [
+    "What if I need changes after sign-off?",
+    "Changes requested after Figma sign-off are scoped separately before work continues. If development is included, the signed-off design is the implementation reference.",
+  ],
+] as const;
+
+const designSchema = [
+  createBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "UI/UX Design", path: "/design" },
+  ]),
+  createFaqSchema(designFaqs),
+];
 
 const audiences = [
   {
@@ -64,6 +87,10 @@ const process = [
 export default function DesignPage() {
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(designSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="studio-interior-hero">
         <div className="studio-container studio-interior-hero-grid">
           <div>

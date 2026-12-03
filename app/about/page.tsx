@@ -2,12 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { skillCategories } from "@/data/skills";
 import { Reveal } from "@/components/brand/reveal";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About the Studio",
-  description: "Meet PSDigiLabs: a founder-led engineering studio connecting business analysis, product design, development and quality assurance.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "About the Studio — Product Engineering & QA in Kolkata, India",
+  description:
+    "Meet PSDigiLabs: a founder-led digital product engineering studio in Kolkata, India connecting business analysis, Figma UI/UX design, Next.js & Android development, and quality assurance.",
+  path: "/about",
+});
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+]);
 
 const values = [
   ["Understand first", "We ask what the work needs to change before choosing a framework or writing a ticket."],
@@ -19,6 +26,10 @@ const values = [
 export default function AboutPage() {
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="studio-interior-hero">
         <div className="studio-container studio-about-hero-grid">
           <div><p className="studio-eyebrow">About the studio</p><h1 className="studio-display">Engineering is better<br />when it starts with <span>understanding.</span></h1></div>

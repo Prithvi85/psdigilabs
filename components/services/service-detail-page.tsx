@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { deliveryProcess } from "@/data/services";
 import { getServiceBySlug } from "@/lib/sanity-content";
+import { createBreadcrumbSchema, SITE_URL } from "@/lib/seo";
 import { Reveal } from "@/components/brand/reveal";
 
 export async function ServiceDetailPage({ slug }: { slug: string }) {
@@ -11,11 +12,18 @@ export async function ServiceDetailPage({ slug }: { slug: string }) {
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
+      createBreadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "Services", path: "/services" },
+        { name: service.title, path: `/services/${service.slug}` },
+      ]),
       {
         "@type": "Service",
         name: service.title,
+        serviceType: service.title,
         description: service.description,
-        provider: { "@type": "Organization", name: "PSDigiLabs", url: "https://www.psdigilabs.in" },
+        url: new URL(`/services/${service.slug}`, SITE_URL).toString(),
+        provider: { "@type": "Organization", name: "PSDigiLabs", url: SITE_URL },
         areaServed: ["India", "United States", "United Kingdom", "International"],
       },
       {

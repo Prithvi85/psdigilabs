@@ -8,6 +8,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WhatsAppWidget } from "@/components/whatsapp/whatsapp-widget";
 import { Icon } from "@/components/ui/icon";
+import { allStudioKeywords } from "@/data/seo-keywords";
 import { contactInstagramUrl, contactLinkedInUrl, contactWhatsAppUrl } from "@/lib/site-contact";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
@@ -62,12 +63,39 @@ const structuredData = {
       ],
       serviceType: [
         "Website development",
-        "Next.js development",
+        "Custom Next.js web application development",
         "Android application development",
+        "Kotlin and Jetpack Compose mobile development",
         "Manual software testing",
-        "Automation testing",
+        "Automated QA and API testing",
         "Workflow automation",
+        "UI/UX design sprint",
       ],
+      knowsAbout: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Kotlin",
+        "Jetpack Compose",
+        "Selenium",
+        "API Testing",
+        "Workflow Automation",
+        "Make",
+        "Activepieces",
+        "Figma UI/UX Design",
+        "Technical SEO",
+      ],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "PSDigiLabs Engineering & Design Services",
+        itemListElement: [
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Custom Website & Next.js Development", url: `${siteUrl}/services/website-development` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Native Android App Development", url: `${siteUrl}/services/android-app-development` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Software Testing & Quality Engineering", url: `${siteUrl}/services/quality-engineering` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business Workflow Automation", url: `${siteUrl}/services/workflow-automation` } },
+          { "@type": "Offer", itemOffered: { "@type": "Service", name: "Figma UI/UX Design Sprint & Digital Brand Kit", url: `${siteUrl}/design` } },
+        ],
+      },
     },
   ],
 };
@@ -79,6 +107,7 @@ export const metadata: Metadata = {
     template: "%s | PSDigiLabs",
   },
   description: defaultDescription,
+  keywords: allStudioKeywords,
   alternates: { canonical: "/" },
   openGraph: {
     title: defaultTitle,

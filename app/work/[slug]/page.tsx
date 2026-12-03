@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies } from "@/data/case-studies";
-import { getCaseStudies, getCaseStudyBySlug } from "@/lib/sanity-content";
+import { caseStudyKeywordOverrides, getKeywordsForPath } from "@/data/seo-keywords";
+import { getCaseStudyBySlug } from "@/lib/sanity-content";
+import { createBreadcrumbSchema, createPageMetadata, SITE_URL } from "@/lib/seo";
 
 export function generateStaticParams() {
   return caseStudies.map((study) => ({ slug: study.slug }));
@@ -13,12 +15,13 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   const { slug } = await params;
   const study = await getCaseStudyBySlug(slug);
   if (!study) return { title: "Project not found" };
-  return {
-    title: `${study.name} | Selected Work`,
+  return createPageMetadata({
+    title: `${study.name} — ${study.category}`,
     description: study.intro,
-    alternates: { canonical: `/work/${study.slug}` },
-    openGraph: { title: `${study.name} | PSDigiLabs`, description: study.intro, images: [study.image] },
-  };
+    path: `/work/${study.slug}`,
+    keywords: getKeywordsForPath("/work", caseStudyKeywordOverrides[study.slug] ?? []),
+    image: study.image,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
@@ -26,8 +29,30 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   const study = await getCaseStudyBySlug(slug);
   if (!study) notFound();
 
+  const schema = [
+    createBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Selected Work", path: "/work" },
+      { name: study.name, path: `/work/${study.slug}` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      name: study.name,
+      description: study.intro,
+      url: new URL(`/work/${study.slug}`, SITE_URL).toString(),
+      image: new URL(study.image, SITE_URL).toString(),
+      creator: { "@type": "Organization", name: "PSDigiLabs", url: SITE_URL },
+      keywords: (caseStudyKeywordOverrides[study.slug] ?? []).join(", "),
+    },
+  ];
+
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
+      />
       <article>
         <header className="studio-case-header">
           <div className="studio-container">

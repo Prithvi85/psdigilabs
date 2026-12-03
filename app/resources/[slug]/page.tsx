@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { resources } from "@/data/resources";
+import { getKeywordsForPath, resourceKeywordOverrides } from "@/data/seo-keywords";
 import { getResourceBySlug } from "@/lib/sanity-content";
+import { createBreadcrumbSchema, createPageMetadata, SITE_URL, SOCIAL_IMAGE } from "@/lib/seo";
 
 export function generateStaticParams() {
   return resources.map((resource) => ({ slug: resource.slug }));
@@ -12,19 +14,43 @@ export async function generateMetadata({ params }: PageProps<"/resources/[slug]"
   const { slug } = await params;
   const resource = await getResourceBySlug(slug);
   if (!resource) return { title: "Resource not found" };
-  return {
+  return createPageMetadata({
     title: resource.title,
     description: resource.summary,
-    alternates: { canonical: `/resources/${resource.slug}` },
-    openGraph: { title: `${resource.title} | PSDigiLabs`, description: resource.summary, type: "article" },
-  };
+    path: `/resources/${resource.slug}`,
+    keywords: getKeywordsForPath("/resources", resourceKeywordOverrides[resource.slug] ?? []),
+    type: "article",
+    publishedTime: resource.published,
+  });
 }
 
 export default async function ResourcePage({ params }: PageProps<"/resources/[slug]">) {
   const { slug } = await params;
   const resource = await getResourceBySlug(slug);
   if (!resource) notFound();
-  const schema = { "@context": "https://schema.org", "@type": "Article", headline: resource.title, description: resource.summary, datePublished: resource.published, author: { "@type": "Organization", name: "PSDigiLabs" }, publisher: { "@type": "Organization", name: "PSDigiLabs" } };
+  const articleUrl = new URL(`/resources/${resource.slug}`, SITE_URL).toString();
+  const articleKeywords = getKeywordsForPath("/resources", resourceKeywordOverrides[resource.slug] ?? []);
+  const schema = [
+    createBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Resources", path: "/resources" },
+      { name: resource.title, path: `/resources/${resource.slug}` },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: resource.title,
+      description: resource.summary,
+      datePublished: resource.published,
+      url: articleUrl,
+      mainEntityOfPage: articleUrl,
+      image: SOCIAL_IMAGE,
+      keywords: articleKeywords.join(", "),
+      articleSection: resource.category,
+      author: { "@type": "Organization", name: "PSDigiLabs", url: SITE_URL },
+      publisher: { "@type": "Organization", name: "PSDigiLabs", url: SITE_URL },
+    },
+  ];
 
   return (
     <main className="studio-page">

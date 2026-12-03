@@ -2,18 +2,29 @@ import type { Metadata } from "next";
 import { getCaseStudies } from "@/lib/sanity-content";
 import { CaseStudyCard } from "@/components/work/case-study-card";
 import { Reveal } from "@/components/brand/reveal";
+import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
-  description: "Explore live website projects by PSDigiLabs, with context on the brief, delivery and what is publicly known about results.",
-  alternates: { canonical: "/work" },
-};
+export const metadata: Metadata = createPageMetadata({
+  title: "Selected Work — Custom Website & CMS Case Studies",
+  description:
+    "Explore live custom website and CMS projects by PSDigiLabs across fashion, photography, and product engineering, with transparent delivery notes.",
+  path: "/work",
+});
+
+const breadcrumbSchema = createBreadcrumbSchema([
+  { name: "Home", path: "/" },
+  { name: "Selected Work", path: "/work" },
+]);
 
 export default async function WorkPage() {
   const caseStudies = await getCaseStudies();
 
   return (
     <main className="studio-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema).replace(/</g, "\\u003c") }}
+      />
       <section className="studio-interior-hero">
         <div className="studio-container studio-interior-hero-grid">
           <div><p className="studio-eyebrow">Selected work</p><h1 className="studio-display">Real projects.<br /><span>Clear context.</span></h1></div>
