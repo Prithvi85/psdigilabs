@@ -77,6 +77,7 @@ export type CaseStudyContent = {
   name: string;
   category: string;
   image: string;
+  videoEmbed?: string;
   alt: string;
   website: string;
   intro: string;
@@ -86,8 +87,9 @@ export type CaseStudyContent = {
   technology: string;
 };
 
-type SanityCaseStudy = Omit<CaseStudyContent, "image" | "alt"> & {
+type SanityCaseStudy = Omit<CaseStudyContent, "image" | "alt" | "videoEmbed"> & {
   image?: string;
+  videoEmbed?: string;
   alt?: string;
 };
 
@@ -98,11 +100,18 @@ export async function getCaseStudies(): Promise<CaseStudyContent[]> {
   const result = await querySanity<SanityCaseStudy[]>(caseStudyQuery, []);
   if (!result.length) return [...caseStudies];
 
-  return result.map((study) => ({
-    ...study,
-    image: study.image || caseStudies.find((item) => item.slug === study.slug)?.image || "/images/projects/psdigilabs.webp",
-    alt: study.alt || `${study.name} project website`,
-  }));
+  const mapped = result.map((study) => {
+    const local = caseStudies.find((item) => item.slug === study.slug);
+    return {
+      ...study,
+      image: study.image || local?.image || "/images/projects/psdigilabs.webp",
+      videoEmbed: study.videoEmbed || (local && "videoEmbed" in local ? local.videoEmbed : undefined),
+      alt: study.alt || `${study.name} project website`,
+    };
+  });
+  const existingSlugs = new Set(mapped.map((item) => item.slug));
+  const localOnly = caseStudies.filter((item) => !existingSlugs.has(item.slug));
+  return [...mapped, ...localOnly];
 }
 
 export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyContent | undefined> {

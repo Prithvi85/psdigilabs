@@ -64,7 +64,17 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
         </header>
         <div className="studio-container studio-case-image-wrap">
-          <Image src={study.image} alt={study.alt} width={1920} height={1080} sizes="(max-width: 1279px) 100vw, 1280px" priority className="studio-case-image" />
+          {study.videoEmbed ? (
+            <iframe
+              src={study.videoEmbed}
+              title={study.alt}
+              allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media"
+              allowFullScreen
+              className="studio-case-image aspect-video w-full border-0"
+            />
+          ) : (
+            <Image src={study.image} alt={study.alt} width={1920} height={1080} sizes="(max-width: 1279px) 100vw, 1280px" priority className="studio-case-image" />
+          )}
         </div>
         <section className="studio-section">
           <div className="studio-container studio-case-grid">

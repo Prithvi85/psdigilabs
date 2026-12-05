@@ -38,6 +38,20 @@ export const caseStudies = [
     result: "The live website brings the studio's service information, project examples, pricing guidance and enquiry flow together.",
     technology: "Next.js, React, TypeScript, Tailwind CSS and Neon PostgreSQL.",
   },
+  {
+    slug: "n8n-ai-lead-capture",
+    name: "AI Lead Capture & Instant Reply (n8n)",
+    category: "Workflow automation · n8n & AI",
+    image: "/images/projects/psdigilabs.webp",
+    videoEmbed: "https://player.vimeo.com/video/1252921858?autoplay=1&loop=1&muted=1&autopause=0&title=0&byline=0&portrait=0",
+    alt: "PSDigiLabs automated AI lead capture, Google Sheets logging and instant Gmail reply n8n workflow video",
+    website: "https://vimeo.com/1252921858",
+    intro: "An automated n8n workflow that captures leads, logs them to Google Sheets and sends instant AI-assisted Gmail replies.",
+    challenge: "Manual lead follow-up creates delays between form submission, spreadsheet logging, and the first response to a prospective client.",
+    delivery: "Built an end-to-end n8n automation connecting lead form intake with structured Google Sheets logging and instant personalised Gmail replies.",
+    result: "Every incoming lead is logged and acknowledged automatically in real time without manual copy-pasting.",
+    technology: "n8n Workflow Automation, AI Lead Processing, Google Sheets API and Gmail.",
+  },
 ] as const;
 
 export const caseStudyBySlug = (slug: string) => caseStudies.find((study) => study.slug === slug);
