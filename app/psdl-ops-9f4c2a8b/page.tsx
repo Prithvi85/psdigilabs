@@ -6,20 +6,22 @@ import { listRecentOutreachLogs } from "@/lib/autopilot/outreach-repository";
 import { createPageMetadata } from "@/lib/seo";
 
 const baseMetadata = createPageMetadata({
-  title: "PSDigiLabs Private Lead Autopilot",
-  description:
-    "Private lead discovery and outreach generator locked exclusively to PSDigiLabs (www.psdigilabs.in).",
-  path: "/autopilot",
+  title: "PSDigiLabs Private Lead Console",
+  description: "Private internal lead workspace for PSDigiLabs.",
+  path: "/psdl-ops-9f4c2a8b",
 });
 
 export const metadata: Metadata = {
   ...baseMetadata,
   robots: { index: false, follow: false },
+  other: {
+    "psdl-private": "1",
+  },
 };
 
 export const dynamic = "force-dynamic";
 
-export default async function AutopilotPage() {
+export default async function PrivateLeadConsolePage() {
   const configured = isAutopilotConfigured();
   const authenticated = await isAutopilotAuthenticated();
   const emailSendingConfigured = Boolean(

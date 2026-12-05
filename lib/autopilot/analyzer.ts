@@ -307,7 +307,7 @@ export async function analyzeWebsite(inputUrl: string, fallbackNiche?: string): 
       redirect: "follow",
       signal: controller.signal,
       headers: {
-        "user-agent": "PSDigiLabs-Autopilot/1.0 (+https://www.psdigilabs.in/autopilot)",
+        "user-agent": "PSDigiLabs-Autopilot/1.0 (+https://www.psdigilabs.in)",
         accept: "text/html,application/xhtml+xml",
       },
     });
