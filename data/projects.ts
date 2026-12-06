@@ -24,6 +24,14 @@ export const projects = [
     alt: "PSDigiLabs development, testing and automation portfolio homepage",
   },
   {
+    name: "Motion Magik Studios",
+    category: "Audiovisual Post-Production Website",
+    image: "/images/projects/MotionMagik Studios.webp",
+    website: "https://motionmagikstudios.com",
+    description: "End-to-end audiovisual post-production studio website for dubbing, sound design, Foley, VFX, and localization.",
+    alt: "Motion Magik Studios audiovisual post-production website homepage",
+  },
+  {
     name: "AI Lead Capture & Instant Reply (n8n)",
     category: "Workflow Automation & AI Integration",
     videoEmbed: "https://player.vimeo.com/video/1252921858?autoplay=1&loop=1&muted=1&autopause=0&title=0&byline=0&portrait=0",
