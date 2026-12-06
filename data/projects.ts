@@ -31,4 +31,12 @@ export const projects = [
     description: "Automated AI lead capture workflow built with n8n featuring Google Sheets logging and instant Gmail reply.",
     alt: "PSDigiLabs automated AI lead capture, Google Sheets logging and instant Gmail reply n8n workflow video",
   },
+  {
+    name: "Automated Social Media Posting (Zapier)",
+    category: "Workflow Automation & Integration",
+    video: "/images/projects/Zapier%20Automation%20Social%20Media%20Posting.mp4",
+    badge: "DEMO",
+    description: "Zapier automation workflow that formats and publishes social media posts across channels automatically.",
+    alt: "Zapier automation workflow for scheduled and triggered social media posting",
+  },
 ] as const;

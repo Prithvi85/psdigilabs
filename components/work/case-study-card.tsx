@@ -5,7 +5,22 @@ import type { CaseStudyContent } from "@/lib/sanity-content";
 export function CaseStudyCard({ study, eager = false }: { study: CaseStudyContent; eager?: boolean }) {
   return (
     <article className="studio-work-card">
-      {study.videoEmbed ? (
+      {study.video ? (
+        <div className="studio-work-image-link">
+          <video
+            src={study.video}
+            aria-label={study.alt}
+            autoPlay
+            muted
+            loop
+            playsInline
+            controls
+            preload="metadata"
+            className="studio-work-image"
+            style={{ objectFit: "contain", background: "#0b1324" }}
+          />
+        </div>
+      ) : study.videoEmbed ? (
         <div className="studio-work-image-link">
           <iframe
             src={study.videoEmbed}

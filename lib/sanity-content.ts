@@ -77,6 +77,7 @@ export type CaseStudyContent = {
   name: string;
   category: string;
   image: string;
+  video?: string;
   videoEmbed?: string;
   alt: string;
   website: string;
@@ -87,8 +88,9 @@ export type CaseStudyContent = {
   technology: string;
 };
 
-type SanityCaseStudy = Omit<CaseStudyContent, "image" | "alt" | "videoEmbed"> & {
+type SanityCaseStudy = Omit<CaseStudyContent, "image" | "alt" | "video" | "videoEmbed"> & {
   image?: string;
+  video?: string;
   videoEmbed?: string;
   alt?: string;
 };
@@ -105,6 +107,7 @@ export async function getCaseStudies(): Promise<CaseStudyContent[]> {
     return {
       ...study,
       image: study.image || local?.image || "/images/projects/psdigilabs.webp",
+      video: study.video || (local && "video" in local ? local.video : undefined),
       videoEmbed: study.videoEmbed || (local && "videoEmbed" in local ? local.videoEmbed : undefined),
       alt: study.alt || `${study.name} project website`,
     };

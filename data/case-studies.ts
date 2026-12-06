@@ -52,6 +52,20 @@ export const caseStudies = [
     result: "Every incoming lead is logged and acknowledged automatically in real time without manual copy-pasting.",
     technology: "n8n Workflow Automation, AI Lead Processing, Google Sheets API and Gmail.",
   },
+  {
+    slug: "zapier-social-media-posting",
+    name: "Automated Social Media Posting (Zapier)",
+    category: "Workflow automation · Zapier",
+    image: "/images/projects/psdigilabs.webp",
+    video: "/images/projects/Zapier%20Automation%20Social%20Media%20Posting.mp4",
+    alt: "Zapier automation workflow for scheduled and triggered social media posting",
+    website: "",
+    intro: "A Zapier automation workflow that formats and publishes social media posts across channels automatically.",
+    challenge: "Publishing consistent updates across multiple social platforms manually takes repetitive effort and is easy to miss.",
+    delivery: "Built an automated Zapier workflow connecting content triggers with multi-channel social media publishing.",
+    result: "Social posts are formatted and published automatically without manual intervention.",
+    technology: "Zapier Workflow Automation and Social Media Integrations.",
+  },
 ] as const;
 
 export const caseStudyBySlug = (slug: string) => caseStudies.find((study) => study.slug === slug);

@@ -60,11 +60,26 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
             <p className="studio-eyebrow">{study.category}</p>
             <h1 className="studio-display">{study.name}</h1>
             <p>{study.intro}</p>
-            <a className="studio-button studio-button-lime" href={study.website} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span></a>
+            {study.website ? (
+              <a className="studio-button studio-button-lime" href={study.website} target="_blank" rel="noopener noreferrer">Visit live project <span aria-hidden="true">↗</span></a>
+            ) : null}
           </div>
         </header>
         <div className="studio-container studio-case-image-wrap">
-          {study.videoEmbed ? (
+          {study.video ? (
+            <video
+              src={study.video}
+              aria-label={study.alt}
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              preload="metadata"
+              className="studio-case-image aspect-video w-full"
+              style={{ objectFit: "contain", background: "#0b1324" }}
+            />
+          ) : study.videoEmbed ? (
             <iframe
               src={study.videoEmbed}
               title={study.alt}
