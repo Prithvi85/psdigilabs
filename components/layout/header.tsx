@@ -13,7 +13,7 @@ export function Header() {
         <nav className="studio-desktop-nav" aria-label="Main navigation">
           {navigation.map((item) => <Link key={item.href} href={item.href}>{item.label}</Link>)}
         </nav>
-        <Link className="studio-button studio-button-dark studio-header-cta" href="/contact">
+        <Link className="studio-button studio-button-lime studio-header-cta" href="/contact">
           Tell us what you&apos;re building <span aria-hidden="true">↗</span>
         </Link>
         <MobileMenu />

@@ -149,7 +149,7 @@ export function ContactForm({ initialService = "", initialProjectType = "", init
 
       {state === "error" && <p className="studio-form-error" role="alert">{message}</p>}
 
-      <button className="studio-button studio-button-dark studio-form-submit" disabled={state === "submitting"}>
+      <button className="studio-button studio-button-lime studio-form-submit" disabled={state === "submitting"}>
         {state === "submitting" ? "SENDING..." : "Send project enquiry"}
         <span aria-hidden="true">↗</span>
       </button>
