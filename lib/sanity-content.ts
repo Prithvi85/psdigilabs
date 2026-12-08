@@ -107,12 +107,12 @@ export async function getCaseStudies(): Promise<CaseStudyContent[]> {
   if (!result.length) return [...caseStudies];
 
   const mapped = result.map((study) => {
-    const local = caseStudies.find((item) => item.slug === study.slug);
+    const local: CaseStudyContent | undefined = caseStudies.find((item) => item.slug === study.slug);
     return {
       ...study,
       image: study.image || local?.image || "/images/projects/psdigilabs.webp",
-      video: study.video || (local && "video" in local ? local.video : undefined),
-      videoEmbed: study.videoEmbed || (local && "videoEmbed" in local ? local.videoEmbed : undefined),
+      video: study.video || local?.video,
+      videoEmbed: study.videoEmbed || local?.videoEmbed,
       alt: study.alt || `${study.name} project website`,
     };
   });

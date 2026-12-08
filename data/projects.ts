@@ -26,7 +26,7 @@ export const projects = [
   {
     name: "AI Lead Capture & Instant Reply (n8n)",
     category: "Workflow Automation & AI Integration",
-    videoEmbed: "https://player.vimeo.com/video/1252921858?autoplay=1&loop=1&muted=1&autopause=0&title=0&byline=0&portrait=0",
+    video: "/images/projects/n8n%20automation%20leadcaptureform.mp4",
     badge: "DEMO",
     description: "Automated AI lead capture workflow built with n8n featuring Google Sheets logging and instant Gmail reply.",
     alt: "PSDigiLabs automated AI lead capture, Google Sheets logging and instant Gmail reply n8n workflow video",
