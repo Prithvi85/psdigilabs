@@ -7,7 +7,7 @@ import { createBreadcrumbSchema, createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Selected Work — Custom Website & CMS Case Studies",
   description:
-    "Explore live custom website and CMS projects by PSDigiLabs across fashion, photography, and product engineering, with transparent delivery notes.",
+    "Explore live custom website, CMS, and workflow automation projects by PSDigiLabs across photography, post-production, and product engineering, with transparent delivery notes.",
   path: "/work",
 });
 
@@ -28,7 +28,7 @@ export default async function WorkPage() {
       <section className="studio-interior-hero">
         <div className="studio-container studio-interior-hero-grid">
           <div><p className="studio-eyebrow">Selected work</p><h1 className="studio-display">Real projects.<br /><span>Clear context.</span></h1></div>
-          <p>Three live websites across fashion, photography and product engineering. We share the work and its limits honestly; client performance data has not been supplied for publication.</p>
+          <p>Live websites and workflow automation demos across photography, post-production and product engineering. We share the work and its limits honestly; client performance data has not been supplied for publication.</p>
         </div>
       </section>
       <section className="studio-section">

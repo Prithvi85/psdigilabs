@@ -98,8 +98,12 @@ type SanityCaseStudy = Omit<CaseStudyContent, "image" | "alt" | "video" | "video
 const caseStudyQuery = `*[_type == "caseStudy"] | order(order asc) { name, "slug": slug.current, category, "image": image.asset->url, "alt": image.alt, website, intro, challenge, delivery, result, technology }`;
 const caseStudyFields = `{ name, "slug": slug.current, category, "image": image.asset->url, "alt": image.alt, website, intro, challenge, delivery, result, technology }`;
 
+const REMOVED_CASE_STUDY_SLUGS = new Set(["ritika-jaiswal-fashion"]);
+
 export async function getCaseStudies(): Promise<CaseStudyContent[]> {
-  const result = await querySanity<SanityCaseStudy[]>(caseStudyQuery, []);
+  const result = (await querySanity<SanityCaseStudy[]>(caseStudyQuery, [])).filter(
+    (study) => !REMOVED_CASE_STUDY_SLUGS.has(study.slug),
+  );
   if (!result.length) return [...caseStudies];
 
   const mapped = result.map((study) => {
@@ -118,6 +122,7 @@ export async function getCaseStudies(): Promise<CaseStudyContent[]> {
 }
 
 export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyContent | undefined> {
+  if (REMOVED_CASE_STUDY_SLUGS.has(slug)) return undefined;
   const local = caseStudies.find((study) => study.slug === slug);
   const result = await querySanity<SanityCaseStudy | null>(
     `*[_type == "caseStudy" && slug.current == $slug][0] ${caseStudyFields}`,

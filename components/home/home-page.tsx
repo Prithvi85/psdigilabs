@@ -88,8 +88,8 @@ export async function HomePage() {
       <section className="studio-proof-strip" aria-label="Selected clients and studio capabilities">
         <div className="studio-container studio-proof-grid">
           <span className="studio-proof-label"><strong>3</strong><small>live websites</small></span>
-          <span className="studio-proof-client"><strong>Ritika Jaiswal Fashion</strong><small>Fashion website + CMS</small></span>
           <span className="studio-proof-client"><strong>CreativeMonks</strong><small>Photography website + CMS</small></span>
+          <span className="studio-proof-client"><strong>Motion Magik Studios</strong><small>Post-production website</small></span>
           <span className="studio-proof-client"><strong>PSDigiLabs</strong><small>Product engineering platform</small></span>
         </div>
       </section>
@@ -123,7 +123,7 @@ export async function HomePage() {
               <p className="studio-eyebrow">Selected work</p>
               <h2 id="home-work-title" className="studio-display">Made for real businesses.</h2>
             </div>
-            <p>Live websites across fashion, photography and product engineering. Project outcomes are shared only where they are verified.</p>
+            <p>Live websites and workflow automation across photography, post-production and product engineering. Project outcomes are shared only where they are verified.</p>
           </Reveal>
           <div className="studio-work-grid">
             {caseStudies.map((study, index) => (

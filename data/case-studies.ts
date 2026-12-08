@@ -1,18 +1,5 @@
 export const caseStudies = [
   {
-    slug: "ritika-jaiswal-fashion",
-    name: "Ritika Jaiswal Fashion",
-    category: "Luxury fashion · Website & CMS",
-    image: "/images/projects/rjfashion.webp",
-    alt: "Ritika Jaiswal Fashion homepage featuring couture collections",
-    website: "https://www.ritikajaiswalfashion.com",
-    intro: "A live digital destination bringing couture, bridal and ready-to-wear collections together.",
-    challenge: "The site needed to present distinct collections without fragmenting the label's identity. Editorial content also needed to sit naturally alongside the collection browsing experience.",
-    delivery: "The design brings collection imagery and editorial content into one branded experience, with collection browsing as its organizing structure. A content management system supports updates to the site while keeping that structure intact.",
-    result: "The live website brings the label's collections and editorial content together in one digital experience.",
-    technology: "The CMS platform and implementation stack have not been publicly disclosed.",
-  },
-  {
     slug: "creative-monks",
     name: "CreativeMonks",
     category: "Photography & film · Website & CMS",

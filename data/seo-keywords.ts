@@ -176,7 +176,7 @@ export const seoKeywordProfiles = {
     ],
     longTail: [
       "live custom website and CMS portfolio projects India",
-      "fashion and photography portfolio website case studies",
+      "photography and post-production portfolio website case studies",
       "real client website engineering case studies PSDigiLabs",
     ],
     intent: "navigational",
@@ -244,11 +244,6 @@ export const resourceKeywordOverrides: Record<string, readonly string[]> = {
 };
 
 export const caseStudyKeywordOverrides: Record<string, readonly string[]> = {
-  "ritika-jaiswal-fashion": [
-    "luxury fashion website development",
-    "couture brand website and CMS",
-    "Ritika Jaiswal Fashion website",
-  ],
   "creative-monks": [
     "photography portfolio website",
     "wedding photography and film website CMS",
