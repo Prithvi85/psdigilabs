@@ -3,6 +3,8 @@ import "server-only";
 import type { NewLead } from "@/lib/lead-repository";
 
 const RESEND_EMAILS_URL = "https://api.resend.com/emails";
+const DEFAULT_N8N_LEAD_WEBHOOK_URL =
+  "https://psdigilabs.app.n8n.cloud/webhook/psdigilabs-lead";
 const singleLine = (value: string) => value.replace(/\s+/g, " ").trim();
 
 export async function sendLeadNotification(lead: NewLead): Promise<void> {
@@ -60,4 +62,45 @@ export async function sendLeadNotification(lead: NewLead): Promise<void> {
   });
 
   if (!response.ok) throw new Error("Email provider returned status " + response.status);
+}
+
+/**
+ * Forwards a newly captured website lead to the n8n lead-capture webhook
+ * so Google Sheets logging, AI auto-reply, and team alerts run automatically.
+ */
+export async function sendLeadToWebhook(lead: NewLead): Promise<void> {
+  const webhookUrl =
+    process.env.N8N_LEAD_WEBHOOK_URL?.trim() ||
+    (process.env.NODE_ENV === "production" ? DEFAULT_N8N_LEAD_WEBHOOK_URL : "");
+
+  if (!webhookUrl) return;
+
+  const response = await fetch(webhookUrl, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "user-agent": "PSDigiLabs-Website/1.0",
+    },
+    signal: AbortSignal.timeout(10_000),
+    body: JSON.stringify({
+      leadId: lead.id,
+      name: lead.full_name,
+      email: lead.email,
+      phone: lead.phone,
+      country: lead.country,
+      service: lead.service,
+      project_type: lead.project_type,
+      company: lead.company,
+      existing_website: lead.existing_website,
+      tech_preferences: lead.tech_preferences,
+      timeline: lead.preferred_timeline,
+      message: lead.project_description,
+      source: lead.source || "psdigilabs.in",
+      created_at: lead.created_at,
+    }),
+  });
+
+  if (!response.ok) {
+    throw new Error("Lead webhook returned status " + response.status);
+  }
 }

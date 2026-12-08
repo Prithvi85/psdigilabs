@@ -2,7 +2,7 @@ import { after } from "next/server";
 
 import { isCountry } from "@/data/countries";
 import { projectTypeOptions, serviceOptions, timelineOptions } from "@/data/leads";
-import { sendLeadNotification } from "@/lib/lead-notification";
+import { sendLeadNotification, sendLeadToWebhook } from "@/lib/lead-notification";
 import { createLead, type NewLead } from "@/lib/lead-repository";
 
 export const runtime = "nodejs";
@@ -23,8 +23,14 @@ export async function POST(request: Request) {
   catch (error) { console.error("Lead persistence failed", { error: error instanceof Error ? error.message : "Unknown database error" }); return Response.json({ message: "We could not securely store your enquiry. Please email contact@psdigilabs.in." }, { status: 503 }); }
   recent.set(ip, Date.now());
   after(async () => {
-    try { await sendLeadNotification(lead); }
-    catch (error) { console.error("Lead notification email failed", { error: error instanceof Error ? error.message : "Unknown email error", leadId: lead.id }); }
+    await Promise.all([
+      sendLeadNotification(lead).catch((error) => {
+        console.error("Lead notification email failed", { error: error instanceof Error ? error.message : "Unknown email error", leadId: lead.id });
+      }),
+      sendLeadToWebhook(lead).catch((error) => {
+        console.error("Lead n8n webhook failed", { error: error instanceof Error ? error.message : "Unknown webhook error", leadId: lead.id });
+      }),
+    ]);
   });
   return Response.json({ ok: true, leadId: lead.id }, { status: 201 });
 }
