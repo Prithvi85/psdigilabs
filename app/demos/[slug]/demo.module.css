@@ -1,0 +1,875 @@
+.app {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  flex-direction: column;
+  overflow: hidden;
+  background: #f7f8fc;
+  color: #17243b;
+  font-family: var(--font-body), "Inter", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app :global(*) {
+  box-sizing: border-box;
+}
+
+.app :global(button) {
+  color: inherit;
+  font: inherit;
+}
+
+.app :global(button:focus-visible) {
+  outline: 3px solid #6f77f8;
+  outline-offset: 3px;
+}
+
+.statusBar {
+  display: flex;
+  min-height: 25px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 20px 0;
+  color: #1d2b43;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.statusIcons {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.statusIcons svg {
+  width: 15px;
+  height: 12px;
+}
+
+.battery {
+  position: relative;
+  display: inline-flex;
+  width: 22px;
+  height: 11px;
+  align-items: center;
+  justify-content: center;
+  border: 1.3px solid currentColor;
+  border-radius: 3px;
+  font-size: 7px;
+  line-height: 1;
+}
+
+.battery::after {
+  position: absolute;
+  right: -3px;
+  width: 2px;
+  height: 5px;
+  border-radius: 0 2px 2px 0;
+  background: currentColor;
+  content: "";
+}
+
+.appBar {
+  display: flex;
+  min-height: 56px;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  background: #fff;
+}
+
+.brandMark {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 11px;
+  background: #7175ed;
+  color: white;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.appName {
+  flex: 1;
+  color: #1a2841;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+}
+
+.iconButton {
+  position: relative;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4f4fb;
+  color: #39445b;
+}
+
+.iconButton svg,
+.secondaryButton svg,
+.primaryButton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.notificationDot {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid white;
+  border-radius: 50%;
+  background: #f28a64;
+}
+
+.notice {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 16px;
+  background: #e9eaff;
+  color: #4645a2;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.notice button {
+  flex: 0 0 auto;
+  color: #4645a2;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.content::-webkit-scrollbar {
+  display: none;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 18px 22px;
+}
+
+.eyebrow,
+.cardEyebrow {
+  margin: 0;
+  color: #858ca0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.greeting,
+.screenTitle {
+  margin: -7px 0 0;
+  color: #17243b;
+  font-size: 22px;
+  font-weight: 780;
+  letter-spacing: -0.055em;
+  line-height: 1.2;
+}
+
+.greeting span {
+  color: #edae53;
+  font-size: 19px;
+}
+
+.screenTitle {
+  font-size: 25px;
+}
+
+.subheading {
+  margin: -7px 0 2px;
+  color: #80889b;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.goalCard {
+  padding: 17px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #343a85 0%, #5d62c9 100%);
+  box-shadow: 0 10px 24px rgba(67, 72, 160, 0.2);
+  color: white;
+}
+
+.goalHeader,
+.goalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.goalCard .cardEyebrow {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.goalCount {
+  margin: 6px 0 0;
+  font-size: 25px;
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.goalCount span {
+  color: rgba(255, 255, 255, 0.67);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.goalBadge {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #f9d487;
+  font-size: 18px;
+}
+
+.progressTrack {
+  height: 7px;
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #c4eea5;
+  transition: width 180ms ease;
+}
+
+.goalFooter {
+  margin-top: 8px;
+  color: rgba(255, 255, 255, 0.77);
+  font-size: 9px;
+}
+
+.goalFooter span:last-child {
+  color: white;
+  font-weight: 700;
+}
+
+.statsRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.statCard {
+  display: grid;
+  grid-template-columns: 25px 1fr;
+  align-items: center;
+  column-gap: 7px;
+  padding: 11px;
+  border: 1px solid #eceef5;
+  border-radius: 14px;
+  background: white;
+}
+
+.statIcon {
+  grid-row: span 2;
+  color: #ed986f;
+  font-size: 17px;
+}
+
+.statCard strong {
+  color: #26334b;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.statCard > span:last-child {
+  color: #9299aa;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sectionHeading h2 {
+  margin: 4px 0 0;
+  color: #202c43;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+.textButton {
+  padding: 3px 0;
+  color: #6669d5;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.workoutCard {
+  position: relative;
+  display: flex;
+  min-height: 93px;
+  align-items: center;
+  gap: 11px;
+  padding: 11px;
+  overflow: hidden;
+  border: 1px solid rgba(26, 42, 66, 0.04);
+  border-radius: 15px;
+  background: white;
+}
+
+.mint {
+  background: linear-gradient(110deg, #e1f3ea, #f8fbf8);
+}
+
+.peach {
+  background: linear-gradient(110deg, #ffebe0, #fff9f5);
+}
+
+.lavender {
+  background: linear-gradient(110deg, #eceaff, #faf9ff);
+}
+
+.workoutArt {
+  display: grid;
+  width: 51px;
+  height: 57px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #6d79a1;
+  font-size: 28px;
+}
+
+.peach .workoutArt {
+  color: #d98b6f;
+}
+
+.lavender .workoutArt {
+  color: #8374ce;
+}
+
+.workoutInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.workoutType {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #81899a;
+  font-size: 8px;
+  font-weight: 650;
+}
+
+.workoutType i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #a4aaba;
+}
+
+.workoutInfo h3 {
+  margin: 4px 0 2px;
+  overflow: hidden;
+  color: #26334b;
+  font-size: 11px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.workoutInfo p {
+  margin: 0;
+  color: #80889b;
+  font-size: 8px;
+}
+
+.playButton {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 auto;
+  place-items: center;
+  padding-left: 3px;
+  border-radius: 50%;
+  background: #fff;
+  color: #686bd2;
+  font-size: 10px;
+  box-shadow: 0 3px 10px rgba(31, 47, 76, 0.09);
+}
+
+.secondaryButton,
+.primaryButton {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #e7e8f4;
+  border-radius: 12px;
+  background: white;
+  color: #555bc3;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.filters {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 1px 0 3px;
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filterChip {
+  min-height: 31px;
+  padding: 0 12px;
+  border: 1px solid #e8eaf2;
+  border-radius: 999px;
+  background: white;
+  color: #7d8597;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.filterActive {
+  border-color: #676bd3;
+  background: #676bd3;
+  color: white;
+}
+
+.workoutList {
+  display: grid;
+  gap: 9px;
+}
+
+.sessionCard {
+  padding: 17px;
+  border-radius: 17px;
+  background: linear-gradient(140deg, #343a85, #5d62c9);
+  box-shadow: 0 10px 24px rgba(67, 72, 160, 0.17);
+  color: white;
+}
+
+.sessionTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+
+.liveIndicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c4eea5;
+}
+
+.sessionCard h2 {
+  margin: 12px 0 5px;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+}
+
+.sessionCard p,
+.emptyCard p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.sessionActions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.lightButton,
+.finishButton {
+  min-height: 36px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.lightButton {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+}
+
+.finishButton {
+  background: #c4eea5;
+  color: #273b3a;
+}
+
+.emptyCard {
+  padding: 18px;
+  border-radius: 17px;
+  background: linear-gradient(140deg, #343a85, #5d62c9);
+  color: white;
+}
+
+.emptyIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #d1f2ba;
+  font-size: 19px;
+}
+
+.emptyCard h2 {
+  margin: 11px 0 5px;
+  font-size: 15px;
+  letter-spacing: -0.03em;
+}
+
+.primaryButton {
+  width: 100%;
+  min-height: 37px;
+  margin-top: 14px;
+  border: 0;
+  background: #c4eea5;
+  color: #273b3a;
+}
+
+.weekCard {
+  padding: 15px;
+  border: 1px solid #eceef5;
+  border-radius: 16px;
+  background: white;
+}
+
+.weekCard .sectionHeading {
+  align-items: center;
+  margin: 0;
+}
+
+.weekCard .sectionHeading h2 {
+  font-size: 13px;
+}
+
+.weekTotal {
+  color: #7d82d9;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.weekBars {
+  display: flex;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: 15px;
+}
+
+.weekDay {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #8c93a4;
+  font-size: 8px;
+}
+
+.barTrack {
+  display: flex;
+  width: 17px;
+  height: 53px;
+  align-items: end;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f0f0f8;
+}
+
+.barTrack i {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: linear-gradient(0deg, #7376e2, #acacee);
+}
+
+.profileCard {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 14px;
+  border: 1px solid #eceef5;
+  border-radius: 16px;
+  background: white;
+}
+
+.avatar {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 15px;
+  background: #eeedff;
+  color: #6569d3;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.profileCard > div:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+
+.profileCard h2 {
+  margin: 0;
+  color: #26334b;
+  font-size: 12px;
+}
+
+.profileCard p {
+  margin: 3px 0 0;
+  color: #8a91a1;
+  font-size: 9px;
+}
+
+.profileArrow {
+  color: #a0a6b5;
+  font-size: 23px;
+}
+
+.preferenceCard,
+.settingsCard {
+  border: 1px solid #eceef5;
+  border-radius: 15px;
+  background: white;
+}
+
+.preferenceCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px;
+}
+
+.preferenceCard > div,
+.settingRow > div {
+  display: grid;
+  gap: 4px;
+}
+
+.preferenceCard strong,
+.settingRow strong {
+  color: #303b51;
+  font-size: 10px;
+}
+
+.preferenceCard span,
+.settingRow > div > span {
+  color: #9299aa;
+  font-size: 8px;
+}
+
+.goalAdjust {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #f0efff;
+  color: #6367ca;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.settingsCard {
+  padding: 0 13px;
+}
+
+.settingRow {
+  display: flex;
+  min-height: 57px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.settingRow + .settingRow {
+  border-top: 1px solid #f0f1f5;
+}
+
+.switch {
+  display: flex;
+  width: 35px;
+  height: 21px;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: #dce0e9;
+  transition: background 160ms ease;
+}
+
+.switch span {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(24, 35, 54, 0.16);
+  transition: transform 160ms ease;
+}
+
+.switchOn {
+  background: #7073df;
+}
+
+.switchOn span {
+  transform: translateX(14px);
+}
+
+.version {
+  margin: 3px 0 0;
+  color: #a1a7b5;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+}
+
+.bottomNav {
+  display: grid;
+  min-height: 58px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  padding: 4px 5px 2px;
+  border-top: 1px solid #eceef4;
+  background: #fff;
+}
+
+.navButton {
+  display: flex;
+  min-width: 0;
+  height: 49px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  border-radius: 12px;
+  color: #969caf;
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.navButton svg {
+  width: 19px;
+  height: 19px;
+}
+
+.navActive {
+  color: #6569d2;
+}
+
+.navActive svg {
+  stroke-width: 2.2;
+}
+
+.gestureBar {
+  display: grid;
+  height: 17px;
+  flex: 0 0 auto;
+  place-items: center;
+  background: white;
+}
+
+.gestureBar span {
+  width: 84px;
+  height: 4px;
+  border-radius: 9px;
+  background: #202940;
+}
+
+:global(html:has(.android-demo-root)) {
+  height: 100%;
+  overflow: hidden;
+}
+
+:global(body:has(.android-demo-root)) {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+:global(body:has(.android-demo-root) > .studio-header),
+:global(body:has(.android-demo-root) > .studio-footer),
+:global(body:has(.android-demo-root) > .assistant-root),
+:global(body:has(.android-demo-root) > .psdl-whatsapp-root) {
+  display: none !important;
+}
+
+@media (max-height: 540px) {
+  .screen {
+    gap: 9px;
+    padding-block: 14px;
+  }
+
+  .goalCard {
+    padding: 13px;
+  }
+
+  .statsRow .statCard {
+    padding-block: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressTrack span,
+  .switch,
+  .switch span {
+    transition: none;
+  }
+}

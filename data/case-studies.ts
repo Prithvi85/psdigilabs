@@ -1,5 +1,20 @@
 export const caseStudies = [
   {
+    slug: "android-demo-app",
+    name: "Android App Interactive Demo",
+    category: "Android app · Interactive Demo",
+    image: "/images/projects/psdigilabs.webp",
+    alt: "Interactive preview of a sample Android fitness app",
+    website: "",
+    demoEmbed: "/demos/android-demo-app",
+    demoLabel: "Launch Interactive Demo",
+    intro: "An interactive Android-style fitness app prototype that lets visitors explore a daily wellness journey, from workout discovery to activity tracking.",
+    challenge: "A useful app preview should communicate more than static screens. Visitors need to understand how navigation, workout discovery, progress tracking and personal settings fit together in a familiar mobile experience.",
+    delivery: "Created a self-contained, mobile-first prototype with Home, Explore, Activity and Profile screens. Visitors can filter short workouts, start and complete a session, adjust a movement goal and change notification preferences.",
+    result: "The interactive demo makes the sample app journey explorable in the browser, with responsive layouts and immediate feedback for key actions.",
+    technology: "Next.js App Router, React, TypeScript, CSS Modules and client-side React state, with Android-inspired mobile UI patterns.",
+  },
+  {
     slug: "creative-monks",
     name: "CreativeMonks",
     category: "Photography & film · Website & CMS",
