@@ -88,6 +88,23 @@ export function MobileDemoFrame({
               Reset preview
             </button>
           ) : null}
+          <div style={{ marginTop: "14px", display: "flex", flexWrap: "wrap", gap: "10px" }}>
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="studio-button"
+            >
+              Open Fullscreen Runner
+            </a>
+            <a
+              href="/downloads/fithub-fitness-app.apk"
+              download="Fithub-Fitness-App.apk"
+              className="studio-button studio-button-lime"
+            >
+              Liked it? Download APK
+            </a>
+          </div>
         </div>
       </div>
     </div>
