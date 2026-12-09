@@ -32,6 +32,9 @@ export function CaseStudyCard({ study, eager = false }: { study: CaseStudyConten
         </div>
       ) : (
         <Link href={`/work/${study.slug}`} className="studio-work-image-link" aria-label={`Read the ${study.name} case study`}>
+          {study.demoEmbed ? (
+            <span className="studio-work-demo-badge">Interactive Demo</span>
+          ) : null}
           <Image src={study.image} alt={study.alt} width={1200} height={750} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" loading={eager ? "eager" : "lazy"} className="studio-work-image" />
           <span className="studio-image-arrow" aria-hidden="true">↗</span>
         </Link>

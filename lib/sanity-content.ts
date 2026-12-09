@@ -79,6 +79,8 @@ export type CaseStudyContent = {
   image: string;
   video?: string;
   videoEmbed?: string;
+  demoEmbed?: string;
+  demoLabel?: string;
   alt: string;
   website: string;
   intro: string;
@@ -88,15 +90,17 @@ export type CaseStudyContent = {
   technology: string;
 };
 
-type SanityCaseStudy = Omit<CaseStudyContent, "image" | "alt" | "video" | "videoEmbed"> & {
+type SanityCaseStudy = Omit<CaseStudyContent, "image" | "alt" | "video" | "videoEmbed" | "demoEmbed" | "demoLabel"> & {
   image?: string;
   video?: string;
   videoEmbed?: string;
+  demoEmbed?: string;
+  demoLabel?: string;
   alt?: string;
 };
 
-const caseStudyQuery = `*[_type == "caseStudy"] | order(order asc) { name, "slug": slug.current, category, "image": image.asset->url, "alt": image.alt, website, intro, challenge, delivery, result, technology }`;
-const caseStudyFields = `{ name, "slug": slug.current, category, "image": image.asset->url, "alt": image.alt, website, intro, challenge, delivery, result, technology }`;
+const caseStudyQuery = `*[_type == "caseStudy"] | order(order asc) { name, "slug": slug.current, category, "image": image.asset->url, "alt": image.alt, website, demoEmbed, demoLabel, intro, challenge, delivery, result, technology }`;
+const caseStudyFields = `{ name, "slug": slug.current, category, "image": image.asset->url, "alt": image.alt, website, demoEmbed, demoLabel, intro, challenge, delivery, result, technology }`;
 
 const REMOVED_CASE_STUDY_SLUGS = new Set(["ritika-jaiswal-fashion"]);
 
@@ -113,6 +117,8 @@ export async function getCaseStudies(): Promise<CaseStudyContent[]> {
       image: study.image || local?.image || "/images/projects/psdigilabs.webp",
       video: study.video || local?.video,
       videoEmbed: study.videoEmbed || local?.videoEmbed,
+      demoEmbed: study.demoEmbed || local?.demoEmbed,
+      demoLabel: study.demoLabel || local?.demoLabel,
       alt: study.alt || `${study.name} project website`,
     };
   });
@@ -123,7 +129,7 @@ export async function getCaseStudies(): Promise<CaseStudyContent[]> {
 
 export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyContent | undefined> {
   if (REMOVED_CASE_STUDY_SLUGS.has(slug)) return undefined;
-  const local = caseStudies.find((study) => study.slug === slug);
+  const local: CaseStudyContent | undefined = caseStudies.find((study) => study.slug === slug);
   const result = await querySanity<SanityCaseStudy | null>(
     `*[_type == "caseStudy" && slug.current == $slug][0] ${caseStudyFields}`,
     null,
@@ -133,6 +139,10 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyContent
   return {
     ...result,
     image: result.image || local?.image || "/images/projects/psdigilabs.webp",
+    video: result.video || local?.video,
+    videoEmbed: result.videoEmbed || local?.videoEmbed,
+    demoEmbed: result.demoEmbed || local?.demoEmbed,
+    demoLabel: result.demoLabel || local?.demoLabel,
     alt: result.alt || `${result.name} project website`,
   };
 }

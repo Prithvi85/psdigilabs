@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { caseStudies } from "@/data/case-studies";
 import { caseStudyKeywordOverrides, getKeywordsForPath } from "@/data/seo-keywords";
+import { MobileDemoFrame } from "@/components/work/mobile-demo-frame";
 import { getCaseStudyBySlug } from "@/lib/sanity-content";
 import { createBreadcrumbSchema, createPageMetadata, SITE_URL } from "@/lib/seo";
 
@@ -66,7 +67,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
           </div>
         </header>
         <div className="studio-container studio-case-image-wrap">
-          {study.video ? (
+          {study.demoEmbed ? (
+            <MobileDemoFrame
+              url={study.demoEmbed}
+              previewImage={study.image}
+              alt={study.alt}
+              label={study.demoLabel}
+            />
+          ) : study.video ? (
             <video
               src={study.video}
               aria-label={study.alt}

@@ -68,6 +68,17 @@ export const caseStudySchema = defineType({
     defineField({ name: "category", type: "string" }),
     imageField,
     defineField({ name: "website", type: "url" }),
+    defineField({
+      name: "demoEmbed",
+      title: "Interactive demo embed URL",
+      description: "Optional Figma prototype embed, Flutter/React Native web build, or cloud emulator URL.",
+      type: "url",
+    }),
+    defineField({
+      name: "demoLabel",
+      title: "Interactive demo button label",
+      type: "string",
+    }),
     defineField({ name: "intro", title: "Context", type: "text", validation: (rule) => rule.required() }),
     defineField({ name: "challenge", type: "text", validation: (rule) => rule.required() }),
     defineField({ name: "delivery", title: "Solution / delivery", type: "text", validation: (rule) => rule.required() }),
