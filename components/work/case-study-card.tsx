@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudyContent } from "@/lib/sanity-content";
+import { MobileDemoFrame } from "./mobile-demo-frame";
 
 export function CaseStudyCard({ study, eager = false }: { study: CaseStudyContent; eager?: boolean }) {
   return (
@@ -30,11 +31,16 @@ export function CaseStudyCard({ study, eager = false }: { study: CaseStudyConten
             className="studio-work-image border-0"
           />
         </div>
+      ) : study.demoEmbed ? (
+        <MobileDemoFrame
+          url={study.demoEmbed}
+          previewImage={study.image}
+          alt={study.alt}
+          label={study.demoLabel || "Launch Interactive Demo"}
+          compact
+        />
       ) : (
         <Link href={`/work/${study.slug}`} className="studio-work-image-link" aria-label={`Read the ${study.name} case study`}>
-          {study.demoEmbed ? (
-            <span className="studio-work-demo-badge">Interactive Demo</span>
-          ) : null}
           <Image src={study.image} alt={study.alt} width={1200} height={750} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw" loading={eager ? "eager" : "lazy"} className="studio-work-image" />
           <span className="studio-image-arrow" aria-hidden="true">↗</span>
         </Link>
