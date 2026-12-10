@@ -75,6 +75,15 @@ export function Footer() {
 
         <div className="studio-footer-bottom">
           <p>&copy; {new Date().getFullYear()} PSDigiLabs</p>
+          <p>
+            <a
+              href="https://www.designrush.com/agency/software-development"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Find us on DesignRush
+            </a>
+          </p>
           <p>Built with intent. Tested with care.</p>
         </div>
       </div>
